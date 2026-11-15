@@ -1,5 +1,20 @@
-# Maven build output
+# Java / Maven
 Backend/target/
+**/target/
 
-# VS Code settings
+# React / Vite
+**/node_modules/
+**/dist/
+**/coverage/
+
+# Environment variables and secrets
+**/.env
+**/.env.*
+!**/.env.example
+
+# macOS
+.DS_Store
+
+# IDE settings
 .vscode/
+.idea/

@@ -1,5 +1,6 @@
 package com.epbank.backend.controller;
 
+import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -11,6 +12,15 @@ import com.epbank.backend.dto.LoginRequest;
 import com.epbank.backend.dto.LoginResponse;
 import com.epbank.backend.service.CustomerService;
 
+import jakarta.servlet.http.HttpServletRequest;
+
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContext;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.web.context.HttpSessionSecurityContextRepository;
+import org.springframework.security.web.context.SecurityContextRepository;
+
 /* Annotation definitions
 @RestController - This class handles HTTP requests and returns data, usually JSON.
 @RequestMapping() - gives the controller a base URL, so everything inside starts with ("/api/customers")
@@ -19,6 +29,7 @@ import com.epbank.backend.service.CustomerService;
 
 @RestController 
 @RequestMapping("/api/customers")
+@CrossOrigin(origins = "http://localhost:5173")
 public class CustomerController {
     private final CustomerService customerService;
 
@@ -31,8 +42,50 @@ public class CustomerController {
         return customerService.registerCustomer(request);
     }
 
-    @PostMapping("/login")
-    public LoginResponse loginCustomer(@RequestBody LoginRequest request){
-        return customerService.loginCustomer(request);
-    }
+
+@PostMapping("/login")
+public LoginResponse loginCustomer(
+        @RequestBody LoginRequest request,
+        HttpServletRequest httpRequest) {
+
+    // Step 1: Verify credentials using our existing service
+    LoginResponse response = customerService.loginCustomer(request);
+
+    // Step 2: Create an authenticated Spring Security object
+    Authentication authentication =
+        new UsernamePasswordAuthenticationToken(
+            response.getEmail(),
+            null,
+            java.util.List.of(
+                new org.springframework.security.core.authority.SimpleGrantedAuthority("ROLE_CUSTOMER")
+            )
+        );
+
+    // Step 3: Create a new security context
+    SecurityContext context =
+        SecurityContextHolder.createEmptyContext();
+
+    context.setAuthentication(authentication);
+
+    SecurityContextHolder.setContext(context);
+
+    // Step 4: Prevent session fixation
+    httpRequest.getSession(true);
+    httpRequest.changeSessionId();
+
+    // Step 5: Save authentication in the HTTP session
+    SecurityContextRepository repository =
+        new HttpSessionSecurityContextRepository();
+
+    repository.saveContext(
+        context,
+        httpRequest,
+        ((org.springframework.web.context.request.ServletRequestAttributes)
+            org.springframework.web.context.request.RequestContextHolder
+                .currentRequestAttributes()).getResponse()
+    );
+
+    return response;
+}
+
 }
