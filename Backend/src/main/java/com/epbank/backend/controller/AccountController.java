@@ -2,6 +2,7 @@ package com.epbank.backend.controller;
 
 import java.util.List;
 
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -32,12 +33,6 @@ public class AccountController {
     public AccountResponse openAccount(@RequestBody OpenAccountRequest request){
         return accountService.openAccount(request);
     }
-
-    @GetMapping("/customer/{customerId}")
-    public List<AccountResponse> getAccountsByCustomer(@PathVariable Long customerId){
-        return accountService.getAccountsByCustomer(customerId);
-    }
-
     @PostMapping("/deposit")
     public AccountResponse deposit(@RequestBody DepositRequest request){
         return accountService.deposit(request);
@@ -62,4 +57,14 @@ public class AccountController {
     public AccountResponse closeAccount(@PathVariable Long accountId){
         return accountService.closeAccount(accountId);
     }
+
+@GetMapping
+public List<AccountResponse> getMyAccounts(
+        Authentication authentication) {
+
+    return accountService.getAccountsByEmail(
+        authentication.getName()
+    );
+}
+
 }

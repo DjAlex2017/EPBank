@@ -1,6 +1,11 @@
 import { useState } from 'react'
+import type { Customer } from '../types/Customer'
 
-function Login(){
+type LoginProps = {
+    onLogin: (customer: Customer) => void
+}
+
+function Login({ onLogin }: LoginProps){
     const [email, setEmail] = useState('')
     const [password, setPassword] = useState('')
    const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
@@ -43,33 +48,44 @@ function Login(){
                 return
             }
 
-            const data = await response.json()
+            const data: Customer = await response.json()
+
+            onLogin(data)
 
             console.log('Login successful:', data)
 
         } catch (error) {
             console.error('Error during login:', error)
         }
+
+        
     }
-    return (
+    
+
+
+return (
+
         <div>
             <h2>Login</h2>
+
             <form onSubmit={handleSubmit}>
-            <label>Email</label>
-            <input
-                type="email"
-                value={email}
-                onChange={(event) => setEmail(event.target.value)}
-            />
-            <label>Password</label>
-            <input 
-                type="password"
-                value={password}
-                onChange={(event) => setPassword(event.target.value)}
+                <label>Email</label>
+                <input
+                    type="email"
+                    value={email}
+                    onChange={(event) => setEmail(event.target.value)}
+                    required
                 />
 
-               <button type="submit">Login</button>
-               
+                <label>Password</label>
+                <input
+                    type="password"
+                    value={password}
+                    onChange={(event) => setPassword(event.target.value)}
+                    required
+                />
+
+                <button type="submit">Login</button>
             </form>
         </div>
     )

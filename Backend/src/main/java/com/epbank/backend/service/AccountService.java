@@ -275,4 +275,18 @@ public class AccountService {
 
         return response;
     }
+
+public List<AccountResponse> getAccountsByEmail(String email) {
+
+    Customer customer = customerRepository.findByEmail(email)
+        .orElseThrow(() ->
+            new ResponseStatusException(
+                HttpStatus.NOT_FOUND,
+                "Customer not found"
+            )
+        );
+
+    return getAccountsByCustomer(customer.getId());
+}
+
 }

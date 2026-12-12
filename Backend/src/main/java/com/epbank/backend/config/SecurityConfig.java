@@ -73,7 +73,17 @@ public class SecurityConfig {
                 "/api/customers/login"
             ).permitAll()
             .anyRequest().authenticated()
-        );
+        )
+        .logout(logout -> logout
+            .logoutUrl("/api/logout")
+            .invalidateHttpSession(true)
+            .clearAuthentication(true)
+            .deleteCookies("JSESSIONID")
+            .logoutSuccessHandler((request, response, authentication) -> {
+                response.setStatus(200);
+    })
+
+);
 
     return http.build();
     }

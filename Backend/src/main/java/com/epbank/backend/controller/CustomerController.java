@@ -5,6 +5,9 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.GetMapping;
+
+import org.springframework.http.ResponseEntity;
 
 import com.epbank.backend.dto.RegisterRequest;
 import com.epbank.backend.dto.CustomerResponse;
@@ -14,6 +17,7 @@ import com.epbank.backend.service.CustomerService;
 
 import jakarta.servlet.http.HttpServletRequest;
 
+import org.springframework.security.authentication.AnonymousAuthenticationToken;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContext;
@@ -87,5 +91,30 @@ public LoginResponse loginCustomer(
 
     return response;
 }
+
+
+@GetMapping("/me")
+public ResponseEntity<LoginResponse> getCurrentCustomer(
+        Authentication authentication) {
+
+    // Step 1: Check authentication
+    if (authentication == null
+            || !authentication.isAuthenticated()
+            || authentication instanceof AnonymousAuthenticationToken) {
+
+        return ResponseEntity.status(401).build();
+    }
+
+    // Step 2: Get the email from the Spring Security session
+    String email = authentication.getName();
+
+    // Step 3: Retrieve the customer from PostgreSQL
+    LoginResponse customer =
+        customerService.getCustomerByEmail(email);
+
+    // Step 4: Return customer information as JSON
+    return ResponseEntity.ok(customer);
+}
+
 
 }

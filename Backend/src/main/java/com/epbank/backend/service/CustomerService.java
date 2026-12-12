@@ -68,4 +68,23 @@ public class CustomerService {
 
         return response;
     }
+
+
+public LoginResponse getCustomerByEmail(String email) {
+    Customer customer = customerRepository.findByEmail(email)
+        .orElseThrow(() ->
+            new ResponseStatusException(
+                HttpStatus.NOT_FOUND,
+                "Customer not found"
+            )
+        );
+
+    return new LoginResponse(
+        customer.getId(),
+        customer.getFirstName(),
+        customer.getLastName(),
+        customer.getEmail()
+    );
+}
+
 }
