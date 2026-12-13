@@ -1,4 +1,4 @@
-
+import './DashboardHeader.css'
 import type { Customer } from '../../types/Customer'
 
 type DashboardHeaderProps = {

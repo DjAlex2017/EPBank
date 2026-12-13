@@ -1,0 +1,118 @@
+
+/* Recent Transactions Section */
+
+.transactions-section {
+    margin-top: 56px;
+}
+
+.transactions-section .section-heading p {
+    margin-top: 8px;
+    color: #61756d;
+    font-size: 15px;
+}
+
+/* Transactions Table Wrapper */
+
+.transactions-table-wrapper {
+    margin-top: 24px;
+    background: #ffffff;
+    border: 1px solid #e5e8e2;
+    border-radius: 12px;
+    overflow-x: auto;
+}
+
+/* Transactions Table */
+
+.transactions-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.transactions-table thead {
+    background: #f3f6f2;
+}
+
+.transactions-table th {
+    padding: 20px 24px;
+    color: #61756d;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.transactions-table td {
+    padding: 20px 24px;
+    border-top: 1px solid #e5e8e2;
+    color: #153f34;
+    font-size: 14px;
+}
+
+/* Transaction Information */
+
+.transaction-info {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-width: 180px;
+}
+
+/* Transaction Icons */
+
+.transaction-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    background: #e8f0eb;
+    color: #153f34;
+}
+
+.transaction-icon.withdrawal {
+    background: #f8ece7;
+    color: #a55a42;
+}
+
+.transaction-icon.transfer {
+    background: #eef0f8;
+    color: #5b6996;
+}
+
+/* Transaction Type */
+
+.transaction-type {
+    color: #61756d;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+/* Transaction Amount */
+
+.transaction-amount {
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.transaction-amount.positive {
+    color: #24845a;
+}
+
+/* Table Alignment */
+
+.transactions-table td:last-child,
+.transactions-table th:last-child {
+    text-align: right;
+}
+
+/* Responsive Design */
+
+@media (max-width: 700px) {
+    .transactions-table {
+        min-width: 650px;
+    }
+}

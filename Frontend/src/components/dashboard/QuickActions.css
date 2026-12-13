@@ -1,0 +1,117 @@
+
+/* Quick Actions Section */
+
+.quick-actions-section {
+    margin-top: 56px;
+}
+
+.quick-actions-section .section-heading h2 {
+    margin-bottom: 8px;
+}
+
+.quick-actions-section .section-heading p {
+    color: #61756d;
+    font-size: 15px;
+}
+
+
+/* Quick Actions Grid */
+
+.quick-actions-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 24px;
+}
+
+
+/* Quick Action Cards */
+
+.quick-action-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    min-width: 0;
+    padding: 28px;
+    background: #ffffff;
+    border: 1px solid #e5e8e2;
+    border-radius: 12px;
+    text-align: left;
+}
+
+.quick-action-card:disabled {
+    cursor: not-allowed;
+    opacity: 0.8;
+}
+
+
+/* Quick Action Icons */
+
+.quick-action-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 12px;
+    background: #e8f0eb;
+    color: #153f34;
+}
+
+
+/* Quick Action Text */
+
+.quick-action-title {
+    color: #153f34;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.quick-action-description {
+    color: #61756d;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+
+/* Hover and Interaction Effects */
+
+.quick-action-card:not(:disabled) {
+    cursor: pointer;
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.quick-action-card:not(:disabled):hover {
+    transform: translateY(-6px) scale(1.02);
+    box-shadow: 0 12px 28px rgba(21, 63, 52, 0.18);
+}
+
+.quick-action-card:not(:disabled):active {
+    transform: translateY(-2px) scale(0.99);
+}
+
+.quick-action-card:not(:disabled):focus-visible {
+    outline: 3px solid #4c9276;
+    outline-offset: 3px;
+}
+
+
+/* Responsive Design */
+
+@media (max-width: 800px) {
+    .quick-actions-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    .quick-action-card {
+        transition: none;
+    }
+}

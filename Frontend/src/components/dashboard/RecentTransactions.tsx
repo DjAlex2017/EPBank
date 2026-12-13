@@ -1,3 +1,4 @@
+import './RecentTransactions.css'
 
 import {
     ArrowDownLeft,

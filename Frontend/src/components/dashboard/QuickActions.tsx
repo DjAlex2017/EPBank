@@ -1,9 +1,11 @@
+import './QuickActions.css'
 
 import {
     ArrowDownLeft,
     ArrowUpRight,
     ArrowLeftRight
 } from 'lucide-react'
+
 
 type QuickActionsProps = {
     onDeposit: () => void

@@ -1,3 +1,4 @@
+import './BalanceCard.css'
 
 type BalanceCardProps = {
     balance: number
