@@ -19,6 +19,7 @@ type Account = {
     accountType: 'CHECKING' | 'SAVINGS'
     balance: number
     status: 'ACTIVE' | 'CLOSED'
+    createdAt: string
 }
 
 function Dashboard({ customer, onLogout }: DashboardProps) {
@@ -300,6 +301,7 @@ useEffect(() => {
             balance={Number(account.balance)}
             accountNumber={account.accountNumber}
             status={account.status}
+            createdAt={account.createdAt}
         />
     </div>
 ))}
