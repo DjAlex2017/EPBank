@@ -51,8 +51,10 @@ public class AccountService {
         return accountNumber;
     }
 
-    public AccountResponse openAccount(OpenAccountRequest request){
-        Customer customer = customerRepository.findById(request.getCustomerId()).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Customer not found"));
+    public AccountResponse openAccount(OpenAccountRequest request, String email){
+        Customer customer = customerRepository.findByEmail(email)
+            .orElseThrow(() -> new ResponseStatusException(
+                HttpStatus.NOT_FOUND, "Customer not found"));
 
         Account account = new Account();
 
@@ -96,8 +98,15 @@ public class AccountService {
     }
 
     @Transactional 
-    public AccountResponse deposit(DepositRequest request){
+    public AccountResponse deposit(DepositRequest request, String email){
          Account account = accountRepository.findById(request.getAccountId()).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Account not found"));
+
+         if (!account.getCustomer().getEmail().equals(email)) {
+            throw new ResponseStatusException(
+            HttpStatus.FORBIDDEN,
+            "You do not own this account"
+    );
+}
 
          if(request.getAmount() == null || request.getAmount().compareTo(BigDecimal.ZERO) <= 0){
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Deposit amount must be greater than zero");
@@ -131,8 +140,15 @@ public class AccountService {
     }
 
     @Transactional 
-    public AccountResponse withdraw(WithdrawRequest request){
+    public AccountResponse withdraw(WithdrawRequest request, String email){
         Account account = accountRepository.findById(request.getAccountId()).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Account not found"));
+
+        if (!account.getCustomer().getEmail().equals(email)) {
+            throw new ResponseStatusException(
+            HttpStatus.FORBIDDEN,
+            "You do not own this account"
+    );
+}
 
         if(request.getAmount() == null || request.getAmount().compareTo(BigDecimal.ZERO) <= 0){
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Withdrawal amount must be greater than zero");

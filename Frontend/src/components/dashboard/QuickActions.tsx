@@ -5,7 +5,12 @@ import {
     ArrowLeftRight
 } from 'lucide-react'
 
-function QuickActions() {
+type QuickActionsProps = {
+    onDeposit: () => void
+    onWithdraw: () => void
+}
+
+function QuickActions({ onDeposit, onWithdraw}: QuickActionsProps) {
     return (
         <section className="quick-actions-section">
             <div className="section-heading">
@@ -14,7 +19,11 @@ function QuickActions() {
             </div>
 
             <div className="quick-actions-grid">
-                <button className="quick-action-card" type="button" disabled>
+               <button
+                className="quick-action-card"
+                type="button"
+                onClick={onDeposit}
+                >
                     <div className="quick-action-icon">
                         <ArrowDownLeft size={24} />
                     </div>
@@ -24,7 +33,11 @@ function QuickActions() {
                     </span>
                 </button>
 
-                <button className="quick-action-card" type="button" disabled>
+                <button
+                    className="quick-action-card"
+                    type="button"
+                    onClick={onWithdraw}
+                >
                     <div className="quick-action-icon">
                         <ArrowUpRight size={24} />
                     </div>

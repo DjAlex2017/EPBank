@@ -484,3 +484,64 @@
         min-width: 650px;
     }
 }
+.deposit-panel {
+    background: white;
+    border: 1px solid #e4e8e2;
+    border-radius: 16px;
+    padding: 24px;
+    margin: 24px 0;
+}
+
+.deposit-panel form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 360px;
+}
+
+.deposit-panel input {
+    padding: 12px;
+    border: 1px solid #d4ddd6;
+    border-radius: 8px;
+    font: inherit;
+}
+
+.deposit-panel button {
+    padding: 12px 16px;
+    border: none;
+    border-radius: 8px;
+    background: #153f34;
+    color: white;
+    cursor: pointer;
+}
+
+.deposit-panel button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+.quick-action-card:not(:disabled) {
+    cursor: pointer;
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.quick-action-card:not(:disabled):hover {
+    transform: translateY(-6px) scale(1.02);
+    box-shadow: 0 12px 28px rgba(21, 63, 52, 0.18);
+}
+
+.quick-action-card:not(:disabled):active {
+    transform: translateY(-2px) scale(0.99);
+}
+
+.quick-action-card:not(:disabled):focus-visible {
+    outline: 3px solid #4c9276;
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .quick-action-card {
+        transition: none;
+    }
+}

@@ -30,17 +30,17 @@ public class AccountController {
     }
 
     @PostMapping("/open")
-    public AccountResponse openAccount(@RequestBody OpenAccountRequest request){
-        return accountService.openAccount(request);
+    public AccountResponse openAccount(@RequestBody OpenAccountRequest request, Authentication authentication){
+        return accountService.openAccount(request, authentication.getName());
     }
     @PostMapping("/deposit")
-    public AccountResponse deposit(@RequestBody DepositRequest request){
-        return accountService.deposit(request);
+    public AccountResponse deposit(@RequestBody DepositRequest request, Authentication authentication){
+        return accountService.deposit(request, authentication.getName());
     }
 
     @PostMapping("/withdraw")
-    public AccountResponse withdraw(@RequestBody WithdrawRequest request){
-        return accountService.withdraw(request);
+    public AccountResponse withdraw(@RequestBody WithdrawRequest request, Authentication authentication){
+        return accountService.withdraw(request, authentication.getName());
     }
 
     @PostMapping ("/transfer")
